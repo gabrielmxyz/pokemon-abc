@@ -1,0 +1,6 @@
+{
+  "name": "PokéABC: Alphabet Tracing Studio",
+  "description": "A kid-friendly A–Z English alphabet learning and tracing app featuring curated Pokémon artwork, cries, spoken phonics, multi-color crayons, and star rewards saved locally.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
