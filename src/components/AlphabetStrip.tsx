@@ -104,13 +104,15 @@ export function AlphabetStrip({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Letter ${entry.letter} for ${entry.name}${
-                    hasBothStars
-                      ? ', uppercase and lowercase completed'
-                      : hasAnyStar
-                      ? ', star earned'
-                      : ''
-                  }`}
+                  aria-label={
+                    hasAnyStar
+                      ? `Letter ${entry.letter} for ${entry.name}${
+                          hasBothStars
+                            ? ', uppercase and lowercase completed'
+                            : ', star earned'
+                        }`
+                      : `Letter ${entry.letter}, Pokémon hidden`
+                  }
                   onClick={() => onSelectLetter(entry.letter)}
                   className={`relative flex h-13 w-13 shrink-0 flex-col items-center justify-center rounded-xl border text-lg font-display font-extrabold transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] focus-visible:ring-offset-1 ${
                     isActive
@@ -157,13 +159,15 @@ export function AlphabetStrip({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Letter ${entry.letter} for ${entry.name}${
-                    hasBothStars
-                      ? ', uppercase and lowercase completed'
-                      : hasAnyStar
-                      ? ', star earned'
-                      : ''
-                  }`}
+                  aria-label={
+                    hasAnyStar
+                      ? `Letter ${entry.letter} for ${entry.name}${
+                          hasBothStars
+                            ? ', uppercase and lowercase completed'
+                            : ', star earned'
+                        }`
+                      : `Letter ${entry.letter}, Pokémon hidden`
+                  }
                   onClick={() => {
                     onSelectLetter(entry.letter);
                     onChangeStripMode('strip');
@@ -184,7 +188,7 @@ export function AlphabetStrip({
                       isActive ? 'text-sky-100' : 'text-[#475569]'
                     }`}
                   >
-                    {entry.name}
+                    {hasAnyStar ? entry.name : '???'}
                   </span>
                   {hasAnyStar && (
                     <span className="absolute right-1.5 top-1.5 flex items-center" aria-hidden="true">

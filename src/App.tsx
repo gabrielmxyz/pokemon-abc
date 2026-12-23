@@ -60,6 +60,7 @@ export default function App() {
     lower: false,
     bestCoverage: 0,
   };
+  const isPokemonRevealed = letterProgress.upper || letterProgress.lower;
 
   // Persist progress whenever it updates
   useEffect(() => {
@@ -126,10 +127,12 @@ export default function App() {
   const handleHearLetter = useCallback(() => {
     setIsSpeaking(true);
     triggerWiggle();
-    soundController.speakText(`${entry.letter} is for ${entry.name}`);
+    soundController.speakText(
+      isPokemonRevealed ? `${entry.letter} is for ${entry.name}` : `Letter ${entry.letter}`
+    );
     if (speakTimerRef.current) window.clearTimeout(speakTimerRef.current);
     speakTimerRef.current = window.setTimeout(() => setIsSpeaking(false), 1200);
-  }, [entry.letter, entry.name, triggerWiggle]);
+  }, [entry.letter, entry.name, isPokemonRevealed, triggerWiggle]);
 
   const handleHearCry = useCallback(async () => {
     setIsPlayingCry(true);
@@ -307,6 +310,7 @@ export default function App() {
             <CompanionCard
               entry={entry}
               details={details}
+              isRevealed={isPokemonRevealed}
               isWiggling={isWiggling}
               isSpeaking={isSpeaking}
               isPlayingCry={isPlayingCry}
